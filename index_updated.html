@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B.Tech Papers</title>
+<meta name="description" content="B.Tech question paper library. Find CAT 1, CAT 2, SEM R22/R25, important questions and important topics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+
+<style>
+:root {
+  --bg:#eef2f9;--card:#fff;--ink:#101a33;--mut:#5b6785;
+  --line:#d5dcec;--acc:#3b4cca;--acc2:#e8ecff;
+  --ok:#157a4a;--bad:#b3261e;--warn:#9a6200;--hd:#101a33;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:#0c1224;--card:#151d36;--ink:#e8ecf8;--mut:#9aa6c6;
+--line:#27315a;--acc:#8c9bff;--acc2:#1f2a55;
+--ok:#58d492;--bad:#ff8a80;--warn:#f0b34a;--hd:#070b18
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',system-ui;margin:0}
+header{background:var(--hd);color:#fff}
+.bar{max-width:980px;margin:auto;padding:14px 18px;display:flex;
+gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font:800 22px 'Bricolage Grotesque',system-ui;margin-right:auto;
+cursor:pointer;background:none;border:0;color:inherit;padding:0}
+nav{display:flex;gap:6px}
+nav button,#auth{background:transparent;color:#cfd6f5;
+border:1px solid #3a4676;border-radius:8px;padding:7px 14px;
+font:inherit;cursor:pointer}
+nav button[aria-current=true]{background:#fff;color:#101a33}
+main{max-width:980px;margin:auto;padding:22px 18px 60px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+outline:3px solid var(--acc);outline-offset:2px}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;
+padding:0;list-style:none}
+.trail li button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:5px 13px;font:inherit;
+font-size:14px;cursor:pointer}
+h2{font-size:clamp(26px,5vw,38px);line-height:1.1;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.opt{background:var(--card);border:1.5px solid var(--line);
+border-radius:12px;padding:18px 16px;text-align:left;font:inherit;
+color:var(--ink);cursor:pointer;width:100%}
+.opt:hover{border-color:var(--acc);background:var(--acc2)}
+.opt b{display:block;font-size:18px}
+.opt small{color:var(--mut)}
+.opt.yr{padding:30px 16px;text-align:center}
+.opt.yr b{font-size:24px}
+.panel{background:var(--card);border:1px solid var(--line);
+border-radius:14px;padding:20px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;
+padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-child{border-top:0}
+.row .nm{font-weight:600;word-break:break-word}
+.row .mt{font-size:13px;color:var(--mut)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;
+padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;
+text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.no{background:var(--bad);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:14px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);
+border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;display:inline-block}
+.t-p{background:#fff1d6;color:var(--warn)}
+.t-a{background:#d9f5e6;color:var(--ok)}
+.t-r{background:#fde0de;color:var(--bad)}
+.msg{padding:12px 14px;border-radius:10px;margin:14px 0;background:var(--acc2)}
+.empty{color:var(--mut);text-align:center;padding:26px 8px}
+iframe{width:100%;height:70vh;border:1px solid var(--line);
+border-radius:10px;margin-top:14px;background:#fff}
+.feat{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;
+padding:0;list-style:none;color:var(--mut);font-size:14px}
+.feat li:before{content:"✓ ";color:var(--ok);font-weight:800}
+.yrbar{display:flex;gap:6px;margin:0 0 16px;padding:5px;
+background:var(--card);border:1px solid var(--line);border-radius:14px}
+.yrbar button{flex:1;min-height:46px;border:0;border-radius:10px;
+background:transparent;color:var(--ink);font:inherit;font-weight:700;
+font-size:16px;cursor:pointer}
+.yrbar button[aria-pressed=true]{background:var(--acc);color:#fff}
+.yrbar button small{display:block;font-size:11px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="bar">
+  <button class="logo" data-a="home">B.Tech Papers</button>
+  <span id="mode" class="tag t-a">Firebase + Supabase</span>
+  <button id="auth" data-a="auth">Sign in</button>
+  <nav aria-label="Main">
+   <button data-a="go" data-v="browse">Find papers</button>
+   <button data-a="go" data-v="upload">Upload</button>
+   <button data-a="go" data-v="admin">Admin</button>
+  </nav>
+ </div>
+</header>
+
+<main id="app"></main>
+
+<script type="module">
+
+// ======================================
+// 1. FIREBASE AND SUPABASE CONFIGURATION
+// ======================================
+
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,GoogleAuthProvider,signInWithPopup,signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,
+ onSnapshot,query,where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {createClient}
+ from "https://esm.sh/@supabase/supabase-js@2";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDMw3mSC3R1hYC7GH_RtweMiJYsbXQuSkU",
+ authDomain: "btech-papers-64cd0.firebaseapp.com",
+ projectId: "btech-papers-64cd0",
+ storageBucket: "btech-papers-64cd0.firebasestorage.app",
+ messagingSenderId: "990324218244",
+ appId: "1:990324218244:web:1e5d8f5c9953cd06e5d1"
+};
+
+// Replace these TWO values with your Supabase project details.
+const SUPABASE_URL = "https://udncjitejhlefqwoaauu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_G9zrvL5P5YMCygrafRO1mw_3owGn90B";
+
+// Supabase bucket names
+const PRIVATE_BUCKET = "papers";
+const APPROVED_BUCKET = "approved-papers";
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+// Supabase receives the signed-in Firebase ID token.
+// Never put a Supabase secret/service-role key in this website.
+const supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY,
+ {
+  accessToken: async () => {
+   if (!auth.currentUser) return null;
+   return await auth.currentUser.getIdToken();
+  }
+ }
+);
+
+// ======================================
+// 2. WEBSITE DATA
+// ======================================
+
+const YEARS = ['1st Year','2nd Year','3rd Year','4th Year'];
+
+const BR = ['CSE','IT','CSD','CSM','MECH','CIVIL','ECE','EEE'];
+
+const SUBJ = {
+ '1st Year':[
+  'Matrices and Calculus',
+  'Engineering Chemistry',
+  'Programming for Problem Solving',
+  'English for Skills Enhancement',
+  'Digital Electronics',
+  'Ordinary Differential Equations and Vector Calculus',
+  'Engineering Physics',
+  'Basic Electrical Engineering',
+  'Data Structures',
+  'Computer Organization',
+  'Foundations of Data Science'
+ ],
+ '2nd Year':[
+  'BEFA','DMS','OSS','DBMS','OOPS',
+  'Probability Distributions and Applied Statistics',
+  'Computer Networks','Web Application Engineering',
+  'Software Engineering','Design and Analysis of Algorithms'
+ ],
+ '3rd Year':[
+  'Machine Learning','Cloud Computing and Virtualization',
+  'Automata Theory and Compiler Design','Professional Elective-I',
+  'Open Elective-I','DevOps','Deep Learning',
+  'Information Security','Professional Elective-II','Open Elective-II'
+ ],
+ '4th Year':[
+  'Big Data Analytics','Natural Language Processing',
+  'Professional Elective-III','Professional Elective-IV',
+  'Open Elective-III','Professional Elective-V','Professional Elective-VI'
+ ]
+};
+
+const EX = [
+ {id:'CAT1',n:'CAT 1'},
+ {id:'CAT2',n:'CAT 2'},
+ {id:'SEM',n:'SEM'},
+ {id:'IMP',n:'Important Questions'},
+ {id:'TOPICS',n:'Important Topics'}
+];
+
+const exName = id => EX.find(e=>e.id===id)?.n || id;
+
+let user = null;
+let papers = [];
+let unsubscribe = null;
+
+let s = {
+ v:'browse',
+ sel:{},
+ admin:false,
+ view:null,
+ reviewUrl:null,
+ cf:null,
+ note:''
+};
+
+const app = document.getElementById('app');
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function message(text) {
+ s.note = text;
+ render();
+}
+
+function clearReview() {
+ if(s.reviewUrl) {
+  URL.revokeObjectURL(s.reviewUrl);
+  s.reviewUrl = null;
+ }
+}
+
+// ======================================
+// 3. AUTHENTICATION AND ADMIN CLAIM
+// ======================================
+
+async function refreshUserClaims(u) {
+ if(!u) {
+  s.admin = false;
+  return;
+ }
+
+ // Force-refresh token so recently assigned claims are received.
+ const token = await u.getIdTokenResult(true);
+ s.admin = token.claims.admin === true;
+}
+
+async function signIn() {
+ const provider = new GoogleAuthProvider();
+ provider.setCustomParameters({prompt:'select_account'});
+ await signInWithPopup(auth,provider);
+}
+
+async function handleAuthAction(action) {
+ try {
+  if(action === 'logout') {
+   await signOut(auth);
+   s.admin = false;
+   s.v = 'browse';
+   s.note = 'Signed out.';
+   render();
+   return;
+  }
+
+  if(user) {
+   await refreshUserClaims(user);
+   if(s.admin) {
+    s.v = 'admin';
+    s.note = 'Admin login successful.';
+   } else {
+    s.note = 'This Google account does not have admin permission.';
+   }
+   render();
+   return;
+  }
+
+  await signIn();
+ } catch(error) {
+  console.error(error);
+  message('Login error: '+error.message);
+ }
+}
+
+// ======================================
+// 4. FIRESTORE LISTENER
+// ======================================
+
+function listenForPapers() {
+ if(unsubscribe) {
+  unsubscribe();
+  unsubscribe = null;
+ }
+
+ if(!user) {
+  papers = [];
+  render();
+  return;
+ }
+
+ const papersCollection = collection(db,'papers');
+
+ const paperQuery = s.admin
+  ? papersCollection
+  : query(papersCollection,where('status','==','approved'));
+
+ unsubscribe = onSnapshot(
+  paperQuery,
+  snapshot => {
+   papers = snapshot.docs.map(d=>({
+    ...d.data(),
+    id:d.id
+   }));
+   render();
+  },
+  error => {
+   console.error('Firestore error:',error);
+   message('Could not load papers: '+error.message);
+  }
+ );
+}
+
+// ======================================
+// 5. SUPABASE STORAGE FUNCTIONS
+// ======================================
+
+function makeStoragePath(uid,pid) {
+ return uid+'/'+pid+'.pdf';
+}
+
+async function uploadPrivatePDF(file,path) {
+ const {data,error} = await supabase
+  .storage
+  .from(PRIVATE_BUCKET)
+  .upload(path,file,{
+   contentType:'application/pdf',
+   upsert:false
+  });
+
+ if(error) throw error;
+ return data;
+}
+
+async function downloadPrivatePDF(path) {
+ const {data,error} = await supabase
+  .storage
+  .from(PRIVATE_BUCKET)
+  .download(path);
+
+ if(error) throw error;
+ return data;
+}
+
+async function removePrivatePDF(path) {
+ if(!path) return;
+
+ const {error} = await supabase
+  .storage
+  .from(PRIVATE_BUCKET)
+  .remove([path]);
+
+ if(error) throw error;
+}
+
+async function removeApprovedPDF(path) {
+ if(!path) return;
+
+ const {error} = await supabase
+  .storage
+  .from(APPROVED_BUCKET)
+  .remove([path]);
+
+ if(error) throw error;
+}
+
+function getApprovedURL(path) {
+ const {data} = supabase
+  .storage
+  .from(APPROVED_BUCKET)
+  .getPublicUrl(path);
+
+ return data.publicUrl;
+}
+
+// ======================================
+// 6. STUDENT PDF UPLOAD
+// ======================================
+
+async function submitPaper() {
+ const file = document.getElementById('uf')?.files[0];
+ const subject = document.getElementById('us')?.value.trim();
+
+ if(!user) {
+  message('Please sign in with Google before uploading.');
+  return;
+ }
+
+ if(!subject) {
+  message('Enter the subject name.');
+  return;
+ }
+
+ if(!file) {
+  message('Choose a PDF file.');
+  return;
+ }
+
+ if(file.type !== 'application/pdf') {
+  message('Only PDF files are allowed.');
+  return;
+ }
+
+ if(file.size > 50*1024*1024) {
+  message('The PDF is larger than 50 MB.');
+  return;
+ }
+
+ const cat = document.getElementById('uc').value;
+ const uid = user.uid;
+ const pid = 'p'+Date.now()+Math.random().toString(36).slice(2,7);
+ const path = makeStoragePath(uid,pid);
+
+ const paper = {
+  id:pid,
+  ownerUid:uid,
+  year:document.getElementById('uy').value,
+  branch:document.getElementById('ub').value,
+  subject:subject,
+  cat:cat,
+  reg:cat==='SEM'?document.getElementById('ur').value:'',
+  name:file.name,
+  status:'pending',
+  ts:Date.now(),
+  path:path,
+  by:user.email || ''
+ };
+
+ const button = document.querySelector('[data-a="submit"]');
+ if(button) {
+  button.disabled = true;
+  button.textContent = 'Uploading...';
+ }
+
+ try {
+  // First upload PDF into the private bucket.
+  await uploadPrivatePDF(file,path);
+
+  // Then save its details in Firestore.
+  try {
+   await setDoc(doc(db,'papers',pid),paper);
+  } catch(error) {
+   // If Firestore fails, clean up the uploaded PDF.
+   try { await removePrivatePDF(path); } catch(cleanupError) {
+    console.error('Cleanup error:',cleanupError);
+   }
+   throw error;
+  }
+
+  s.sel = {};
+  s.v = 'browse';
+  s.note = 'PDF uploaded successfully. It is waiting for admin approval.';
+  render();
+
+ } catch(error) {
+  console.error('Upload error:',error);
+  message('Upload failed: '+error.message);
+ }
+}
+
+// ======================================
+// 7. ADMIN APPROVAL
+// ======================================
+
+async function approvePaper(p) {
+ if(!s.admin) throw new Error('Admin permission required.');
+
+ if(!p.path || !p.ownerUid) {
+  throw new Error('Paper is missing its private file path or owner.');
+ }
+
+ const approvedPath = p.ownerUid+'/'+p.id+'.pdf';
+
+ // Download from private bucket.
+ const blob = await downloadPrivatePDF(p.path);
+
+ // Copy into public approved bucket.
+ const {error:uploadError} = await supabase
+  .storage
+  .from(APPROVED_BUCKET)
+  .upload(approvedPath,blob,{
+   contentType:'application/pdf',
+   upsert:false
+  });
+
+ if(uploadError) throw uploadError;
+
+ const approvedUrl = getApprovedURL(approvedPath);
+
+ try {
+  // Publish the paper metadata in Firestore.
+  await updateDoc(doc(db,'papers',p.id),{
+   status:'approved',
+   approvedPath:approvedPath,
+   approvedUrl:approvedUrl,
+   approvedAt:Date.now()
+  });
+ } catch(error) {
+  // Undo public copy if Firestore update fails.
+  try { await removeApprovedPDF(approvedPath); } catch(cleanupError) {
+   console.error('Cleanup error:',cleanupError);
+  }
+  throw error;
+ }
+
+ // Remove the original private pending file.
+ try {
+  await removePrivatePDF(p.path);
+ } catch(error) {
+  console.error('Could not remove private copy:',error);
+ }
+}
+
+async function rejectPaper(p) {
+ if(!s.admin) throw new Error('Admin permission required.');
+
+ await updateDoc(doc(db,'papers',p.id),{
+  status:'rejected',
+  rejectedAt:Date.now()
+ });
+
+ // Delete the private PDF after rejection.
+ if(p.path) {
+  await removePrivatePDF(p.path);
+ }
+}
+
+// ======================================
+// 8. DELETE PAPER
+// ======================================
+
+async function deletePaper(p) {
+ if(!s.admin) throw new Error('Admin permission required.');
+
+ if(p.path) {
+  await removePrivatePDF(p.path);
+ }
+
+ if(p.approvedPath) {
+  await removeApprovedPDF(p.approvedPath);
+ }
+
+ await deleteDoc(doc(db,'papers',p.id));
+}
+
+// ======================================
+// 9. WEBSITE NAVIGATION
+// ======================================
+
+function trail() {
+ const keys = [
+  ['year','Year'],
+  ['branch','Branch'],
+  ['subject','Subject'],
+  ['exam','Exam']
+ ];
+
+ let html = '<ol class="trail">';
+
+ keys.filter(x=>s.sel[x[0]]).forEach(x=>{
+  let label = s.sel[x[0]];
+  if(x[0]==='exam') {
+   label = exName(label)+(s.sel.reg?' ('+s.sel.reg+')':'');
+  }
+  html += `<li><button data-a="back" data-k="${x[0]}">${esc(label)}</button></li>`;
+ });
+
+ return html+'</ol>';
+}
+
+// ======================================
+// 10. BROWSE PAGE
+// ======================================
+
+function browse() {
+ const q = s.sel;
+ let html = '';
+
+ const yearBar = q.year
+  ? '<div class="yrbar">'+YEARS.map(y=>
+    `<button data-a="setyear" data-val="${y}" aria-pressed="${y===q.year}">
+    ${y.slice(0,3)}<small>Year</small></button>`
+   ).join('')+'</div>'
+  : '';
+
+ if(!q.year) {
+  html += `
+   <h2>Find your question papers</h2>
+   <p class="sub">Choose your year to start.</p>
+   <div class="grid">
+    ${YEARS.map(y=>`
+     <button class="opt yr" data-a="pick" data-k="year" data-val="${y}">
+      <b>${y}</b>
+     </button>`).join('')}
+   </div>
+   <ul class="feat">
+    <li>CAT 1, CAT 2, SEM R22/R25 and important questions</li>
+    <li>All branches and years</li>
+    <li>Student uploads reviewed by an admin</li>
+   </ul>`;
+ } else if(!q.branch) {
+  html += trail()+`
+   <h2>Select branch</h2>
+   <p class="sub">${esc(q.year)}</p>
+   <div class="grid">
+    ${BR.map(b=>`
+     <button class="opt" data-a="pick" data-k="branch" data-val="${b}">
+      <b>${b}</b>
+     </button>`).join('')}
+   </div>`;
+ } else if(!q.subject) {
+  const extra = [...new Set(
+   papers.filter(p=>p.status==='approved'&&p.year===q.year&&p.branch===q.branch)
+   .map(p=>p.subject)
+  )];
+
+  const list = [...new Set([...(SUBJ[q.year]||[]),...extra])];
+
+  html += trail()+`
+   <h2>Select subject</h2>
+   <p class="sub">${esc(q.branch)}, ${esc(q.year)}</p>
+   <div class="grid">
+    ${list.map(x=>`
+     <button class="opt" data-a="pick" data-k="subject" data-val="${esc(x)}">
+      <b>${esc(x)}</b>
+     </button>`).join('')}
+   </div>`;
+ } else if(!q.exam) {
+  html += trail()+`
+   <h2>Select examination</h2>
+   <p class="sub">${esc(q.subject)}</p>
+   <div class="grid">
+    ${EX.map(e=>`
+     <button class="opt" data-a="pick" data-k="exam" data-val="${e.id}">
+      <b>${e.n}</b>
+      <small>${e.id==='SEM'?'Pick R22 or R25 next':'View or download PDF'}</small>
+     </button>`).join('')}
+   </div>`;
+ } else if(q.exam==='SEM'&&!q.reg) {
+  html += trail()+`
+   <h2>Select regulation</h2>
+   <p class="sub">Choose the semester regulation.</p>
+   <div class="grid">
+    ${['R22','R25'].map(r=>`
+     <button class="opt" data-a="pick" data-k="reg" data-val="${r}">
+      <b>${r}</b>
+     </button>`).join('')}
+   </div>`;
+ } else {
+  const results = papers.filter(p=>
+   p.status==='approved' &&
+   p.year===q.year &&
+   p.branch===q.branch &&
+   p.subject===q.subject &&
+   p.cat===q.exam &&
+   (q.exam!=='SEM'||p.reg===q.reg)
+  );
+
+  html += trail()+`
+   <h2>${exName(q.exam)} papers</h2>
+   <p class="sub">${esc(q.subject)}, ${esc(q.branch)}, ${esc(q.year)}</p>
+   <div class="panel">`;
+
+  html += results.length ? results.map(p=>`
+   <div class="row">
+    <div>
+     <div class="nm">${esc(p.name)}</div>
+     <div class="mt">Uploaded ${new Date(p.ts).toLocaleDateString()}</div>
+    </div>
+    <div class="acts">
+     <button class="btn alt" data-a="view" data-id="${p.id}">View</button>
+     <a class="btn" href="${esc(p.approvedUrl||'')}" target="_blank" rel="noopener">Download PDF</a>
+     ${s.admin?`<button class="btn no" data-a="del" data-id="${p.id}">Delete</button>`:''}
+    </div>
+   </div>`).join('')
+  : '<div class="empty">No approved papers here yet.<br><button class="btn" style="margin-top:12px" data-a="upfill">Upload one for this exam</button></div>';
+
+  html += '</div>';
+
+  if(s.view) {
+   const p = papers.find(x=>x.id===s.view);
+   if(p&&p.approvedUrl) {
+    html += `<iframe title="${esc(p.name)}" src="${esc(p.approvedUrl)}"></iframe>`;
+   }
+  }
+ }
+
+ return yearBar+html;
+}
+
+// ======================================
+// 11. UPLOAD PAGE
+// ======================================
+
+function upload() {
+ const q = s.sel;
+
+ return `
+ <h2>Upload a paper</h2>
+ <p class="sub">Your PDF stays hidden until an admin approves it.</p>
+ <div class="panel">
+  <div class="two">
+   <div>
+    <label for="uy">Year</label>
+    <select id="uy">
+     ${YEARS.map(y=>`<option${y===q.year?' selected':''}>${y}</option>`).join('')}
+    </select>
+   </div>
+   <div>
+    <label for="ub">Branch</label>
+    <select id="ub">
+     ${BR.map(y=>`<option${y===q.branch?' selected':''}>${y}</option>`).join('')}
+    </select>
+   </div>
+  </div>
+
+  <label for="us">Subject</label>
+  <input id="us" list="sl" value="${esc(q.subject||'')}"
+   placeholder="Enter subject name">
+
+  <datalist id="sl">
+   ${[...new Set(Object.values(SUBJ).flat())]
+    .map(x=>`<option value="${esc(x)}">`).join('')}
+  </datalist>
+
+  <div class="two">
+   <div>
+    <label for="uc">Paper category</label>
+    <select id="uc">
+     ${EX.map(e=>`<option value="${e.id}"${e.id===q.exam?' selected':''}>${e.n}</option>`).join('')}
+    </select>
+   </div>
+   <div>
+    <label for="ur">Regulation (SEM only)</label>
+    <select id="ur">
+     <option>R22</option>
+     <option>R25</option>
+    </select>
+   </div>
+  </div>
+
+  <label for="uf">PDF file</label>
+  <input id="uf" type="file" accept="application/pdf">
+
+  ${s.note?`<p class="msg">${esc(s.note)}</p>`:''}
+  <button class="btn" data-a="submit">Upload PDF</button>
+ </div>`;
+}
+
+// ======================================
+// 12. ADMIN PAGE
+// ======================================
+
+function admin() {
+ if(!s.admin) {
+  return `
+   <h2>Admin login</h2>
+   <p class="sub">Sign in using your authorized Google account.</p>
+   <div class="panel" style="max-width:380px">
+    ${s.note?`<p class="msg">${esc(s.note)}</p>`:''}
+    <button class="btn" data-a="login">Sign in with Google</button>
+   </div>`;
+ }
+
+ const pending = papers.filter(p=>p.status==='pending');
+ const reviewed = papers.filter(p=>p.status!=='pending');
+
+ const meta = p =>
+  `${esc(p.year)}, ${esc(p.branch)}, ${esc(p.subject)}, ${exName(p.cat)}${p.cat==='SEM'?' '+esc(p.reg):''}`;
+
+ return `
+ <h2>Pending approval</h2>
+ <p class="sub">${pending.length} papers waiting for review.</p>
+
+ <div class="panel">
+  ${pending.length ? pending.map(p=>`
+   <div class="row">
+    <div>
+     <div class="nm">${esc(p.name)}</div>
+     <div class="mt">${meta(p)}</div>
+    </div>
+    <div class="acts">
+     <button class="btn alt" data-a="aview" data-id="${p.id}">Review</button>
+     <button class="btn ok" data-a="approve" data-id="${p.id}">Approve</button>
+     <button class="btn no" data-a="reject" data-id="${p.id}">Reject</button>
+    </div>
+   </div>`).join('')
+  : '<div class="empty">Nothing to review right now.</div>'}
+ </div>
+
+ ${s.reviewUrl?`<iframe title="PDF review" src="${s.reviewUrl}"></iframe>`:''}
+
+ <h2 style="margin-top:30px;font-size:24px">Reviewed papers</h2>
+ <div class="panel" style="margin-top:12px">
+  ${reviewed.length ? reviewed.map(p=>`
+   <div class="row">
+    <div>
+     <div class="nm">${esc(p.name)}</div>
+     <div class="mt">${meta(p)}</div>
+    </div>
+    <div class="acts">
+     <span class="tag ${p.status==='approved'?'t-a':'t-r'}">
+      ${p.status==='approved'?'Approved':'Rejected'}
+     </span>
+     <button class="btn no" data-a="del" data-id="${p.id}">Delete</button>
+    </div>
+   </div>`).join('')
+  : '<div class="empty">No reviewed papers yet.</div>'}
+ </div>
+
+ <p style="margin-top:16px">
+  <button class="btn alt" data-a="logout">Log out</button>
+ </p>`;
+}
+
+// ======================================
+// 13. RENDER WEBSITE
+// ======================================
+
+function render() {
+ document.querySelectorAll('nav button').forEach(b=>
+  b.setAttribute('aria-current',b.dataset.v===s.v)
+ );
+
+ document.getElementById('auth').textContent =
+  user ? 'Sign out' : 'Sign in';
+
+ app.innerHTML =
+  s.note && s.v!=='upload' && s.v!=='admin'
+   ? `<p class="msg">${esc(s.note)}</p>` : '';
+
+ app.innerHTML +=
+  s.v==='browse' ? browse() :
+  s.v==='upload' ? upload() :
+  admin();
+}
+
+function go(v) {
+ clearReview();
+ s.v=v;
+ s.note='';
+ s.view=null;
+ render();
+ window.scrollTo(0,0);
+}
+
+// ======================================
+// 14. BUTTON ACTIONS
+// ======================================
+
+async function handle(t) {
+ const action = t.dataset.a;
+ const id = t.dataset.id;
+
+ if(action!=='del') s.cf=null;
+
+ if(action==='home') {
+  s.sel={};
+  s.note='';
+  go('browse');
+ }
+
+ else if(action==='go') {
+  go(t.dataset.v);
+ }
+
+ else if(action==='pick') {
+  s.sel[t.dataset.k]=t.dataset.val;
+  s.view=null;
+  render();
+ }
+
+ else if(action==='setyear') {
+  s.sel.year=t.dataset.val;
+  ['branch','subject','exam','reg'].forEach(k=>delete s.sel[k]);
+  render();
+ }
+
+ else if(action==='back') {
+  const keys=['year','branch','subject','exam','reg'];
+  const index=keys.indexOf(t.dataset.k);
+  keys.slice(index+1).forEach(k=>delete s.sel[k]);
+  s.view=null;
+  render();
+ }
+
+ else if(action==='view') {
+  s.view=id;
+  render();
+ }
+
+ else if(action==='upfill') {
+  go('upload');
+ }
+
+ else if(action==='auth') {
+  if(user) await handleAuthAction('logout');
+  else await handleAuthAction('login');
+ }
+
+ else if(action==='login') {
+  await handleAuthAction('login');
+ }
+
+ else if(action==='logout') {
+  await handleAuthAction('logout');
+ }
+
+ else if(action==='submit') {
+  await submitPaper();
+ }
+
+ else if(action==='aview') {
+  const p=papers.find(x=>x.id===id);
+  if(!p||!p.path) {
+   message('Pending PDF path was not found.');
+   return;
+  }
+
+  try {
+   clearReview();
+   const blob=await downloadPrivatePDF(p.path);
+   s.reviewUrl=URL.createObjectURL(blob);
+   render();
+  } catch(error) {
+   console.error(error);
+   message('Could not open PDF: '+error.message);
+  }
+ }
+
+ else if(action==='approve') {
+  const p=papers.find(x=>x.id===id);
+  if(!p) return;
+
+  t.disabled=true;
+  t.textContent='Approving...';
+
+  try {
+   await approvePaper(p);
+   s.note='Paper approved successfully.';
+   render();
+  } catch(error) {
+   console.error(error);
+   message('Approval failed: '+error.message);
+  }
+ }
+
+ else if(action==='reject') {
+  const p=papers.find(x=>x.id===id);
+  if(!p) return;
+
+  if(!confirm('Reject this paper?')) return;
+
+  try {
+   await rejectPaper(p);
+   s.note='Paper rejected.';
+   render();
+  } catch(error) {
+   console.error(error);
+   message('Rejection failed: '+error.message);
+  }
+ }
+
+ else if(action==='del') {
+  const p=papers.find(x=>x.id===id);
+  if(!p) return;
+
+  if(!confirm('Permanently delete this paper and its stored PDF?')) return;
+
+  try {
+   await deletePaper(p);
+   s.note='Paper deleted successfully.';
+   render();
+  } catch(error) {
+   console.error(error);
+   message('Delete failed: '+error.message);
+  }
+ }
+}
+
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');
+ if(t) handle(t);
+});
+
+document.querySelector('header').addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');
+ if(t) handle(t);
+});
+
+// ======================================
+// 15. FIREBASE AUTH STATE
+// ======================================
+
+onAuthStateChanged(auth,async u=>{
+ user=u;
+ s.admin=false;
+ clearReview();
+
+ if(u) {
+  try {
+   await refreshUserClaims(u);
+  } catch(error) {
+   console.error('Could not refresh claims:',error);
+   s.admin=false;
+  }
+ }
+
+ listenForPapers();
+ render();
+});
+
+render();
+
+</script>
+</body>
+</html>
