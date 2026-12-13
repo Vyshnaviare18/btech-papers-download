@@ -177,36 +177,382 @@ const YEARS = ['1st Year','2nd Year','3rd Year','4th Year'];
 const BR = ['CSE','IT','CSD','CSM','MECH','CIVIL','ECE','EEE'];
 
 const SUBJ = {
- '1st Year':[
-  'Matrices and Calculus',
-  'Engineering Chemistry',
-  'Programming for Problem Solving',
-  'English for Skills Enhancement',
-  'Digital Electronics',
-  'Ordinary Differential Equations and Vector Calculus',
-  'Engineering Physics',
-  'Basic Electrical Engineering',
-  'Data Structures',
-  'Computer Organization',
-  'Foundations of Data Science'
- ],
- '2nd Year':[
-  'BEFA','DMS','OSS','DBMS','OOPS',
-  'Probability Distributions and Applied Statistics',
-  'Computer Networks','Web Application Engineering',
-  'Software Engineering','Design and Analysis of Algorithms'
- ],
- '3rd Year':[
-  'Machine Learning','Cloud Computing and Virtualization',
-  'Automata Theory and Compiler Design','Professional Elective-I',
-  'Open Elective-I','DevOps','Deep Learning',
-  'Information Security','Professional Elective-II','Open Elective-II'
- ],
- '4th Year':[
-  'Big Data Analytics','Natural Language Processing',
-  'Professional Elective-III','Professional Elective-IV',
-  'Open Elective-III','Professional Elective-V','Professional Elective-VI'
- ]
+  "CSE": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Digital Electronics",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Basic Electrical Engineering",
+      "Data Structures",
+      "Computer Organization"
+    ],
+    "2nd Year": [
+      "BEFA",
+      "DMS",
+      "Operating Systems",
+      "DBMS",
+      "OOPS",
+      "Probability Distributions and Applied Statistics",
+      "Computer Networks",
+      "Web Application Engineering",
+      "Software Engineering",
+      "Design and Analysis of Algorithm"
+    ],
+    "3rd Year": [
+      "Machine Learning",
+      "Cloud Computing and Virtualization",
+      "Automata Theory and Compiler Design",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "DevOps",
+      "Deep Learning",
+      "Information Security",
+      "Professional Elective -II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Big Data Analytics",
+      "Natural Language Processing",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "CSM": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Digital Electronics",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Basic Electrical Engineering",
+      "Data Structures",
+      "Foundations of Data Science"
+    ],
+    "2nd Year": [
+      "Probability Distributions and Applied Statistics",
+      "DMS",
+      "Artificial Intelligence",
+      "OOPS",
+      "Operating Systems",
+      "BEFA",
+      "Computer Networks",
+      "Machine Learning",
+      "DBMS",
+      "Design and Analysis of Algorithm"
+    ],
+    "3rd Year": [
+      "Deep Learning",
+      "Natural Language Processing",
+      "Automata Theory and Compiler Design",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "Cloud Computing and Virtualization",
+      "Computer Vision And Robotics",
+      "Generative AI",
+      "Professional Elective -II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Big Data Analytics",
+      "Soft Computing",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "CSD": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Digital Electronics",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Basic Electrical Engineering",
+      "Data Structures",
+      "Foundations of Data Science"
+    ],
+    "2nd Year": [
+      "Probability Distributions and Applied Statistics",
+      "DMS",
+      "Operating Systems",
+      "DBMS",
+      "OOPS",
+      "BEFA",
+      "Data Mining",
+      "Predictive Analytics",
+      "Computer Organization",
+      "Design and Analysis of Algorithm"
+    ],
+    "3rd Year": [
+      "Machine Learning",
+      "Data Stream Processing",
+      "Automata Theory and Compiler Design",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "Computer Networks",
+      "Data Stream Mining",
+      "Web and Social Media Analytics",
+      "Professional Elective -II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Big Data Analytics",
+      "Natural Language Processing",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "IT": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Digital Electronics",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Basic Electrical Engineering",
+      "Data Structures",
+      "Foundations of Data Science"
+    ],
+    "2nd Year": [
+      "BEFA",
+      "DMS",
+      "Operating System",
+      "Computer Organization",
+      "OOPS",
+      "Probability Distributions and Applied Statistics",
+      "DBMS",
+      "Web Application Engineering",
+      "Software Engineering",
+      "Design and Analysis of Algorithm"
+    ],
+    "3rd Year": [
+      "Machine Learning",
+      "Cloud Computing and Virtualization",
+      "Automata Theory and Compiler Design",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "DevOps",
+      "Computer Networks",
+      "Information Security",
+      "Professional Elective -II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Big Data Analytics",
+      "Natural Language Processing",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "EEE": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Electrical Circuits-I",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Fundamental of Data Structures",
+      "Electrical Circuits-II",
+      "Electrical Power Generation"
+    ],
+    "2nd Year": [
+      "Numerical Methods and Complex",
+      "Power System Transmission and Distributions",
+      "Electrical Machines-I",
+      "Control Systems",
+      "Analog Devices and Circuits",
+      "BEFA",
+      "Electrical Machines-II",
+      "Power Electronics",
+      "Digital System Design",
+      "Electromagnetic Field Theory"
+    ],
+    "3rd Year": [
+      "Power System Analysis",
+      "Signals and Linear Systems",
+      "Power System Switchgear And Protection",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "Electrical Measurements and Instruments",
+      "RISC Microcontrollers",
+      "Power System Operation and Control",
+      "Professional Elective -II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Power Semiconductor Drives",
+      "IOT and its Applications",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "ECE": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Digital Logic Design",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Electronic Devices and Circuits",
+      "Data Structures",
+      "Principles of Electrical Engineering"
+    ],
+    "2nd Year": [
+      "Numerical Methods and Complex",
+      "Probability and Random Processes",
+      "Electronic Circuit Analysis",
+      "Signals and Systems",
+      "Linear Control Systems",
+      "BEFA",
+      "Digital Signal Processing",
+      "Integrated Circuits and Application",
+      "RISC Architectures and ARM Microcontrollers",
+      "Electromagnetic Fields and Transmission Lines"
+    ],
+    "3rd Year": [
+      "Analog and Digital Communications",
+      "CMOS VLSI Design",
+      "Antennas and Wave Propagation",
+      "Professional Elective -I",
+      "Open Elective -I",
+      "Computer Communication Networks",
+      "VLSI Functional Verification Methodologies",
+      "Realtime Embedded Systems",
+      "Professional Elective-II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Wireless Communication and Networks",
+      "IOT Architectures and Protocols",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "MECH": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Engineering Drawing",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Engineering Mechanics",
+      "Fundamental of Data Structures",
+      "Basic Electrical and Electronics Engineering"
+    ],
+    "2nd Year": [
+      "BEFA",
+      "Material Science and Metallurgy",
+      "Production Technology",
+      "Mechanics of Solids",
+      "Thermodynamics",
+      "Probability Distributions and Applied Statistics",
+      "Kinematics of Machinery",
+      "Thermal Engineering-I",
+      "Fluid Mechanics and Hydraulic",
+      "Metrology and Machine Tools"
+    ],
+    "3rd Year": [
+      "Dynamics of Machinery",
+      "Thermal Engineering-II",
+      "Design of Machine Elements",
+      "Professional Elective-I",
+      "Open Elective -I",
+      "Heat Transfer",
+      "Machine Design",
+      "Finite Element Methods",
+      "Professional Elective-II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Computer Integrated Manufacturing",
+      "Instrumentation and Control Systems",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  },
+  "CIVIL": {
+    "1st Year": [
+      "Matrices and Calculus",
+      "Engineering Chemistry",
+      "Programming for Problem Solving",
+      "English for Skills Enhancement",
+      "Engineering Drawing",
+      "Ordinary Differential Equations and Vector Calculus",
+      "Engineering Physics",
+      "Engineering Geology",
+      "Applied Mechanics",
+      "Building Materials, Construction and Planning"
+    ],
+    "2nd Year": [
+      "BEFA",
+      "Concrete Technology",
+      "Strength of Materials",
+      "Surveying and Geomatics",
+      "Fluid Mechanics",
+      "Probability Distributions and Statistics",
+      "Structural Mechanics",
+      "Hydraulics and Hydraulic Machines",
+      "Water Resources Engineering",
+      "Structural Analysis"
+    ],
+    "3rd Year": [
+      "Design of Reinforced Concrete Structures",
+      "Estimation, Quantity Surveying, and Valuation",
+      "Transportation Engineering",
+      "Professional Elective-I",
+      "Open Elective -I",
+      "Design of Steel Structures",
+      "Environmental Engineering",
+      "Soil Mechanics",
+      "Professional Elective-II",
+      "Open Elective-II"
+    ],
+    "4th Year": [
+      "Remote Sensing and GIS",
+      "Foundation Engineering",
+      "Professional Elective -III",
+      "Professional Elective-IV",
+      "Open Elective-III",
+      "Professional Elective -V",
+      "Professional Elective-VI"
+    ]
+  }
 };
 
 const EX = [
@@ -623,8 +969,8 @@ function browse() {
      </button>`).join('')}
    </div>
    <ul class="feat">
-    <li>CAT 1, CAT 2, SEM R22/R25 and important questions</li>
-    <li>All branches and years</li>
+    <li>CAT 1, CAT 2, SEM R22/R25, important questions and important topics</li>
+    <li>Branch-wise and year-wise subjects</li>
     <li>Student uploads reviewed by an admin</li>
    </ul>`;
  } else if(!q.branch) {
@@ -643,7 +989,7 @@ function browse() {
    .map(p=>p.subject)
   )];
 
-  const list = [...new Set([...(SUBJ[q.year]||[]),...extra])];
+  const list = [...new Set([...(SUBJ[q.branch]?.[q.year]||[]),...extra])];
 
   html += trail()+`
    <h2>Select subject</h2>
@@ -748,7 +1094,7 @@ function upload() {
    placeholder="Enter subject name">
 
   <datalist id="sl">
-   ${[...new Set(Object.values(SUBJ).flat())]
+   ${[...new Set(SUBJ[q.branch]?.[q.year] || Object.values(SUBJ).flatMap(branch=>Object.values(branch).flat()))]
     .map(x=>`<option value="${esc(x)}">`).join('')}
   </datalist>
 
